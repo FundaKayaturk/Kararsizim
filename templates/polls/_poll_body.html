@@ -1,0 +1,5 @@
+<ul class="options">
+  {% for option in poll.options.all %}
+    <li class="option o{{ option.position }}">{{ option.text }}</li>
+  {% endfor %}
+</ul>

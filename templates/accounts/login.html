@@ -5,6 +5,8 @@
 {% block content %}
   <div class="form-page">
     <h1>Giriş yap</h1>
+    {% url 'polls:create' as create_url %}
+    {% if next == create_url %}<p class="message form-page__notice">Anket oluşturmak için giriş yapman gerekiyor.</p>{% endif %}
     <form class="card" method="post" novalidate>
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">

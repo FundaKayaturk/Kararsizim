@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Anket oluştur | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="form-page form-page--wide">
+    <h1>Anket oluştur</h1>
+    <form class="card" method="post" novalidate data-poll-form>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include "_field.html" with field=form.question %}
+      {% include "_field.html" with field=form.description %}
+
+      <fieldset class="option-fields" {% if form.options.errors %}aria-describedby="id_options_error"{% endif %}>
+        <legend>Seçenekler</legend>
+        <p class="field__help">En az 2, en fazla 5 seçenek.</p>
+        {% for row in form.option_rows %}
+          <div class="option-field o{{ row.position }}" {% if row.hidden %}hidden{% endif %}>
+            <label class="visually-hidden" for="id_option_{{ row.position }}">{{ row.position }}. seçenek</label>
+            <input type="text" name="options" id="id_option_{{ row.position }}" value="{{ row.value }}"
+                   maxlength="80" autocomplete="off" placeholder="{{ row.position }}. seçenek">
+            <button type="button" class="option-field__remove" aria-label="{{ row.position }}. seçeneği çıkar" hidden>×</button>
+          </div>
+        {% endfor %}
+        {{ form.options.errors }}
+        <button type="button" class="btn btn--quiet" data-add-option hidden>Seçenek ekle</button>
+      </fieldset>
+
+      <button class="btn btn--full">Anketi yayınla</button>
+    </form>
+  </div>
+  <noscript><style>.option-field[hidden] { display: flex !important; }</style></noscript>
+  <script src="{% static 'js/poll-form.js' %}" defer></script>
+{% endblock %}

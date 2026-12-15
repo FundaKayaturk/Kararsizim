@@ -1,0 +1,5 @@
+{% load poll_tags %}<p class="poll-meta">
+  <span class="poll-meta__author">{{ poll.author.username }}</span>
+  <time datetime="{{ poll.created_at|date:'c' }}" title="{{ poll.created_at|date:'j F Y H:i' }}">{{ poll.created_at|time_ago }}</time>
+  <span>{{ poll.vote_count }} oy</span>
+</p>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Anketlerim | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="intro">
+    <h1 class="page-title">Anketlerim</h1>
+    <a class="btn" href="{% url 'polls:create' %}">Anket oluştur</a>
+  </div>
+
+  {% if page.paginator.count %}
+    {% include "polls/_poll_grid.html" %}
+  {% else %}
+    <section class="card empty">
+      <div class="empty__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Henüz bir şey sormadın. Aklını kurcalayan ne?</p>
+    </section>
+  {% endif %}
+{% endblock %}

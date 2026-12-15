@@ -209,7 +209,7 @@ templates/
   _field.html        etiket, alan, yardım metni ve hata
   accounts/          login.html, signup.html
   polls/             list.html, detail.html, create.html, mine.html
-                     _poll_card.html, _poll_body.html
+                     _poll_grid.html, _poll_card.html, _poll_body.html, _poll_meta.html
   404.html, 500.html
 static/
   css/style.css

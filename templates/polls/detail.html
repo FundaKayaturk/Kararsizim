@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poll.question }} | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="narrow">
+    <article class="card poll-card poll-card--detail">
+      <h1>{{ poll.question }}</h1>
+      {% if poll.description %}<p class="poll-description">{{ poll.description|linebreaksbr }}</p>{% endif %}
+      {% include "polls/_poll_body.html" %}
+      {% include "polls/_poll_meta.html" %}
+    </article>
+
+    {% if poll.author_id == user.id %}
+      <details class="delete-poll">
+        <summary class="btn btn--danger">Anketi sil</summary>
+        <form class="card" method="post" action="{% url 'polls:delete' poll.pk %}">
+          {% csrf_token %}
+          <p>Bu anket ve tüm oyları silinecek. Geri alınamaz.</p>
+          <button class="btn btn--danger">Evet, sil</button>
+        </form>
+      </details>
+    {% endif %}
+  </div>
+{% endblock %}
