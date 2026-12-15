@@ -204,12 +204,13 @@ Oy sayıları ayrı bir alanda tutulmaz, `Count` ile hesaplanır. Liste sayfası
 config/              settings.py, urls.py, wsgi.py
 accounts/            kullanıcı modeli, formlar, görünümler, testler
 polls/               anket modelleri, formlar, görünümler, testler
+                     voting.py: oylama ve sonuç kuralları
 templates/
   base.html
   _field.html        etiket, alan, yardım metni ve hata
   accounts/          login.html, signup.html
   polls/             list.html, detail.html, create.html, mine.html
-                     _poll_grid.html, _poll_card.html, _poll_body.html, _poll_meta.html
+                     _poll_grid.html, _poll_card.html, _poll_body.html, _option.html, _poll_meta.html
   404.html, 500.html
 static/
   css/style.css

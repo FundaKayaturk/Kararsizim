@@ -196,4 +196,5 @@ class SeedDemoTests(TestCase):
         for _ in range(2):
             call_command("seed_demo", stdout=StringIO())
         self.assertEqual(Poll.objects.count(), 15)
+        self.assertFalse(Poll.objects.filter(votes=None).exists())
         self.assertEqual(get_user_model().objects.count(), 3)

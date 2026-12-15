@@ -1,6 +1,5 @@
-<article class="card poll-card">
+<article class="card poll-card" id="anket-{{ poll.pk }}">
   <h2><a href="{{ poll.get_absolute_url }}">{{ poll.question }}</a></h2>
   {% if poll.description %}<p class="poll-description">{{ poll.description|linebreaksbr }}</p>{% endif %}
   {% include "polls/_poll_body.html" %}
-  {% include "polls/_poll_meta.html" %}
 </article>

@@ -1,5 +1,21 @@
-<ul class="options">
-  {% for option in poll.options.all %}
-    <li class="option o{{ option.position }}">{{ option.text }}</li>
-  {% endfor %}
-</ul>
+{# Oy verilince vote.js yalnızca bu parçayı yeniler. Sayılar yalnızca poll.show_results ise yazılır. #}
+<div class="poll-body" data-poll-body>
+  {% if notice %}<p class="poll-body__notice" role="status">{{ notice }}</p>{% endif %}
+  {% if poll.can_vote %}
+    <form class="options" method="post" action="{% url 'polls:vote' poll.pk %}" data-vote-form>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for option in poll.options.all %}
+        <button class="option o{{ option.position }}" name="option" value="{{ option.pk }}">{% include "polls/_option.html" %}</button>
+      {% endfor %}
+    </form>
+    <p class="poll-body__notice" role="alert" data-vote-error hidden></p>
+  {% else %}
+    <ul class="options">
+      {% for option in poll.options.all %}
+        <li class="option o{{ option.position }}{% if option.is_mine %} option--mine{% endif %}">{% include "polls/_option.html" %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% include "polls/_poll_meta.html" %}
+</div>

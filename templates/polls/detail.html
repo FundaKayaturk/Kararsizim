@@ -4,11 +4,10 @@
 
 {% block content %}
   <div class="narrow">
-    <article class="card poll-card poll-card--detail">
+    <article class="card poll-card poll-card--detail" id="anket-{{ poll.pk }}">
       <h1>{{ poll.question }}</h1>
       {% if poll.description %}<p class="poll-description">{{ poll.description|linebreaksbr }}</p>{% endif %}
       {% include "polls/_poll_body.html" %}
-      {% include "polls/_poll_meta.html" %}
     </article>
 
     {% if poll.author_id == user.id %}

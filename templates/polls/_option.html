@@ -1,0 +1,8 @@
+<span class="option__text">{{ option.text }}{% if poll.show_results and option.is_mine %} <span class="option__mine">Senin oyun</span>{% endif %}</span>
+{% if poll.show_results %}
+  <span class="option__fill" style="width: {{ option.percent }}%"></span>
+  <span class="option__result">
+    <span class="option__percent">%{{ option.percent }}</span>
+    <span class="option__count">{{ option.vote_count }} oy</span>
+  </span>
+{% endif %}
