@@ -111,6 +111,21 @@ main.container { padding-block: 32px 72px; }
 
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+.site-nav__user {
+  max-width: 20ch;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .site-header__inner { gap: 4px 8px; }
+  .brand { gap: 8px; font-size: 1.25rem; }
+  .site-nav { gap: 4px; }
+  .site-nav .btn { padding-inline: 12px; }
+  .site-nav .btn--quiet { border-color: transparent; }
+}
+
 /* Sayfa başlığı */
 
 .page-title {
@@ -118,6 +133,10 @@ main.container { padding-block: 32px 72px; }
   margin-block: 16px 32px;
   font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
 }
+
+.form-page { max-width: 460px; margin-inline: auto; }
+.form-page h1 { margin-block: 8px 20px; font-size: 2rem; }
+.form-page__switch { margin-top: 20px; text-align: center; }
 
 /* Kart */
 
@@ -154,6 +173,9 @@ main.container { padding-block: 32px 72px; }
 .btn--danger { border-color: var(--line); background: var(--surface); color: var(--danger); }
 .btn--danger:hover { border-color: var(--danger); background: var(--surface); }
 
+.btn--small { min-height: 44px; padding: 8px 14px; font-size: .9375rem; }
+.btn--full { width: 100%; }
+
 /* Form alanı */
 
 .field { display: grid; gap: 6px; margin-bottom: 20px; }
@@ -171,7 +193,22 @@ main.container { padding-block: 32px 72px; }
 .field textarea { min-height: 96px; resize: vertical; }
 
 .field__help { color: var(--muted); font-size: .875rem; }
-.field__error { color: var(--danger); font-size: .875rem; font-weight: 600; }
+.errorlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--danger);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.errorlist.nonfield {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--o1-tint);
+  color: var(--ink);
+  font-size: 1rem;
+}
 .field [aria-invalid="true"] { border-color: var(--danger); }
 
 /* Mesajlar */

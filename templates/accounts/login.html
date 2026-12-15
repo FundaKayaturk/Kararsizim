@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş yap | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <div class="form-page">
+    <h1>Giriş yap</h1>
+    <form class="card" method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {{ form.non_field_errors }}
+      {% for field in form %}{% include "_field.html" %}{% endfor %}
+      <button class="btn btn--full">Giriş yap</button>
+    </form>
+    <p class="form-page__switch">Hesabın yok mu? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Üye ol</a></p>
+  </div>
+{% endblock %}

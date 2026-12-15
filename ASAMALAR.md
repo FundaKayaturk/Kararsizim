@@ -9,8 +9,8 @@ Kurallar ve ayrıntılar `CLAUDE.md` dosyasındadır. Burada yalnızca sıra ve 
 3. "Kontrol et" listesini tarayıcıda kendin dene. Sorun varsa aynı oturumda düzelttir.
 4. Commit at, kutuyu işaretle, `/clear` ile temiz bir oturum açıp sonraki aşamaya geç.
 
-- [ ] Aşama 1: İskelet ve görsel temel
-- [ ] Aşama 2: Üyelik
+- [x] Aşama 1: İskelet ve görsel temel
+- [x] Aşama 2: Üyelik
 - [ ] Aşama 3: Anket oluşturma ve listeleme
 - [ ] Aşama 4: Oylama ve sonuçlar
 - [ ] Aşama 5: Son rötuşlar

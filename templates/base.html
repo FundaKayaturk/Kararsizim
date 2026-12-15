@@ -18,7 +18,18 @@
         <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
         {{ SITE_NAME }}
       </a>
-      <nav class="site-nav" aria-label="Ana menü">{% block nav %}{% endblock %}</nav>
+      <nav class="site-nav" aria-label="Ana menü">
+        {% if user.is_authenticated %}
+          <span class="site-nav__user">{{ user.username }}</span>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button class="btn btn--small btn--quiet">Çıkış</button>
+          </form>
+        {% else %}
+          <a class="btn btn--small btn--quiet" href="{% url 'accounts:login' %}">Giriş yap</a>
+          <a class="btn btn--small" href="{% url 'accounts:signup' %}">Üye ol</a>
+        {% endif %}
+      </nav>
     </div>
   </header>
 

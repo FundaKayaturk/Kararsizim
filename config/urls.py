@@ -7,5 +7,6 @@ admin.site.site_title = settings.SITE_NAME
 
 urlpatterns = [
     path("yonetim/", admin.site.urls),
+    path("", include("accounts.urls")),
     path("", include("polls.urls")),
 ]

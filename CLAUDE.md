@@ -206,6 +206,7 @@ accounts/            kullanıcı modeli, formlar, görünümler, testler
 polls/               anket modelleri, formlar, görünümler, testler
 templates/
   base.html
+  _field.html        etiket, alan, yardım metni ve hata
   accounts/          login.html, signup.html
   polls/             list.html, detail.html, create.html, mine.html
                      _poll_card.html, _poll_body.html
