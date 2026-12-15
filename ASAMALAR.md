@@ -14,7 +14,7 @@ Kurallar ve ayrıntılar `CLAUDE.md` dosyasındadır. Burada yalnızca sıra ve 
 - [x] Aşama 3: Anket oluşturma ve listeleme
 - [x] Aşama 4: Oylama ve sonuçlar
 - [x] Aşama 5: Son rötuşlar
-- [ ] Aşama 6: Supabase ve Vercel
+- [x] Aşama 6: Supabase ve Vercel
 
 ---
 
