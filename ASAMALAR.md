@@ -127,7 +127,7 @@ Bulduğun ve düzelttiğin sorunları kısa bir liste halinde ver.
 
 ### Önce sen yap: Supabase
 
-1. Supabase'de yeni proje aç, bölge olarak **Frankfurt (eu-central-1)** seç, veritabanı parolasını sakla.
+1. Supabase'de yeni proje aç, bölge olarak **İrlanda (eu-west-1)** seç (`vercel.json` içindeki `dub1` ile aynı yer), veritabanı parolasını sakla.
 2. Proje ayarlarından **Data API'yi kapat**. Bu uygulama onu kullanmıyor; açık kalırsa Django tabloların (e-postalar dahil) dışarıdan okunabilir hale gelebilir.
 3. **Connect** penceresinden iki adresi al:
    - **Session pooler** (port 5432): migration için

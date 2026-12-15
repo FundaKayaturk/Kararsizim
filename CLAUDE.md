@@ -261,12 +261,13 @@ else:
 - `settings.py` içinde yalnızca `WSGI_APPLICATION` olsun, `ASGI_APPLICATION` tanımlama.
 - Dosya sistemi kalıcı değildir: diske yazma, SQLite'ı canlıda kullanma.
 - Migration build sırasında çalıştırılmaz, deploy öncesi elle yapılır.
-- `vercel.json` yalnızca bölgeyi belirler (Supabase projesi de Frankfurt'ta olmalı):
+- İlk tablolar canlıda kuruldu (15 Aralık 2026) ve `django_migrations` tablosuna işlendi. Supabase'in `anon` ve `authenticated` rollerinin `public` şemasındaki tablolara erişimi kapalı, RLS açık. Django tablo sahibi olarak bağlandığı için etkilenmez; bu ayarları geri açma.
+- `vercel.json` yalnızca bölgeyi belirler (Supabase projesi İrlanda'da, eu-west-1; ikisi yakın olmalı):
 
 ```json
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"]
+  "regions": ["dub1"]
 }
 ```
 
