@@ -13,7 +13,7 @@ Kurallar ve ayrıntılar `CLAUDE.md` dosyasındadır. Burada yalnızca sıra ve 
 - [x] Aşama 2: Üyelik
 - [x] Aşama 3: Anket oluşturma ve listeleme
 - [x] Aşama 4: Oylama ve sonuçlar
-- [ ] Aşama 5: Son rötuşlar
+- [x] Aşama 5: Son rötuşlar
 - [ ] Aşama 6: Supabase ve Vercel
 
 ---

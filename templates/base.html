@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Kararsız kaldığın konuyu sor, seçeneklerini ekle, başkaları oylasın. Oy vermek için üye olman gerekmez.{% endblock %}">
+  <meta name="theme-color" content="#F3F7FF">
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap">
@@ -19,7 +22,7 @@
         <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
         {{ SITE_NAME }}
       </a>
-      <nav class="site-nav" aria-label="Ana menü">
+      <nav class="site-nav{% if user.is_authenticated %} site-nav--member{% endif %}" aria-label="Ana menü">
         {% if user.is_authenticated %}
           <a class="btn btn--small btn--quiet" href="{% url 'polls:mine' %}">Anketlerim</a>
           <span class="site-nav__user">{{ user.username }}</span>
@@ -37,9 +40,9 @@
 
   <main id="icerik" class="container">
     {% if messages %}
-      <ul class="messages" role="status">
-        {% for message in messages %}<li class="message message--{{ message.level_tag }}">{{ message }}</li>{% endfor %}
-      </ul>
+      <div class="messages" role="status">
+        {% for message in messages %}<p class="message message--{{ message.level_tag }}">{{ message }}</p>{% endfor %}
+      </div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>

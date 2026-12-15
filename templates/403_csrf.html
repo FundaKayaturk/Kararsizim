@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Sayfanın süresi doldu | {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+  <section class="narrow error-page">
+    <h1>Sayfanın süresi doldu.</h1>
+    <p>Geri dönüp sayfayı yenile ve tekrar dene. Sorun sürerse tarayıcında çerezlerin açık olduğundan emin ol.</p>
+    <a class="btn" href="{% url 'polls:list' %}">Anketlere dön</a>
+  </section>
+{% endblock %}

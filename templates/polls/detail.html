@@ -2,6 +2,8 @@
 
 {% block title %}{{ poll.question }} | {{ SITE_NAME }}{% endblock %}
 
+{% block description %}{% for option in poll.options.all %}{{ option.text }}{% if not forloop.last %}, {% endif %}{% endfor %}. Sence hangisi? Oyunu ver.{% endblock %}
+
 {% block content %}
   <div class="narrow">
     <article class="card poll-card poll-card--detail" id="anket-{{ poll.pk }}">

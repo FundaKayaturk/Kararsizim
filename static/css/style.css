@@ -142,6 +142,10 @@ main.container { padding-block: 32px 72px; }
   .site-nav { gap: 4px; }
   .site-nav .btn { padding-inline: 12px; }
   .site-nav .btn--quiet { border-color: transparent; }
+
+  /* Üye menüsü ikinci satıra iner: Anketlerim solda, ad ve çıkış sağda */
+  .site-nav--member { width: calc(100% + 24px); margin-inline: -12px; }
+  .site-nav--member .site-nav__user { margin-inline-start: auto; }
 }
 
 /* Sayfa başlığı */
@@ -276,7 +280,7 @@ main.container { padding-block: 32px 72px; }
 
 /* Anketler */
 
-.poll-grid { display: grid; gap: 20px; }
+.poll-grid { display: grid; align-items: start; gap: 20px; }
 @media (min-width: 800px) { .poll-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .poll-card { scroll-margin-top: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -357,11 +361,17 @@ form[aria-busy="true"] .option { cursor: progress; opacity: .6; }
 
 /* Mesajlar */
 
-.messages { display: grid; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.messages { display: grid; gap: 8px; margin-bottom: 24px; }
 .message { padding: 12px 16px; border-radius: var(--radius); background: var(--o2-tint); }
 .message--success { background: var(--o4-tint); }
 .message--warning { background: var(--o3-tint); }
 .message--error { background: var(--o1-tint); }
+
+/* Hata sayfaları */
+
+.error-page { display: grid; justify-items: start; gap: 16px; padding-block: 40px; }
+.error-page h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3rem); }
+.error-page p { font-size: 1.125rem; }
 
 /* Boş durum */
 

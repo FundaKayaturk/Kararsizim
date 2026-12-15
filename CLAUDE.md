@@ -211,8 +211,9 @@ templates/
   accounts/          login.html, signup.html
   polls/             list.html, detail.html, create.html, mine.html
                      _poll_grid.html, _poll_card.html, _poll_body.html, _option.html, _poll_meta.html
-  404.html, 500.html
+  404.html, 403_csrf.html, 500.html
 static/
+  favicon.svg
   css/style.css
   js/vote.js, poll-form.js
 manage.py  requirements.txt  .python-version  .env.example  .gitignore  vercel.json
