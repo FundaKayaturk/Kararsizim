@@ -248,7 +248,7 @@ else:
     }
 ```
 
-- `DEBUG=False` iken `SECRET_KEY` yoksa uygulama açılmamalı.
+- `DEBUG=False` iken `SECRET_KEY` yoksa veya `.env.example` içindeki örnek değerse uygulama açılmaz.
 - `ALLOWED_HOSTS`: `localhost`, `127.0.0.1`, `.vercel.app` ve ortam değişkenindekiler.
 - `DEBUG=False` iken: `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` ve `ManifestStaticFilesStorage`.
 - `CSRF_TRUSTED_ORIGINS` içine `https://*.vercel.app` **ekleme**; başkalarının Vercel sitelerine de güvenmiş olursun.

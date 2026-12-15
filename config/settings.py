@@ -22,6 +22,9 @@ if not SECRET_KEY:
     raise ImproperlyConfigured(
         "SECRET_KEY tanımlı değil. Yerelde .env.example dosyasını .env adıyla kopyala."
     )
+# .env.example herkese açık; oradaki anahtarla canlıya çıkılırsa çerezler taklit edilebilir.
+if not DEBUG and SECRET_KEY.startswith("yerel-gelistirme"):
+    raise ImproperlyConfigured("Örnek SECRET_KEY canlıda kullanılamaz, yeni bir tane üret.")
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".vercel.app"] + [
     host.strip() for host in os.environ.get("ALLOWED_HOSTS", "").split(",") if host.strip()
